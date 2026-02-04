@@ -1,0 +1,25 @@
+<?php
+use App\Http\Controllers\UtilityController;
+
+use App\Http\Controllers\ProviderController;
+
+use App\Http\Controllers\IncomeController;
+
+use App\Http\Controllers\ExpenseController;
+
+use Illuminate\Support\Facades\Route;
+
+Route::get('/', function () {
+    return redirect('/utilities');
+});
+
+
+
+Route::get('/utilities', [UtilityController::class, 'index'])
+    ->name('utilities.index');
+
+Route::resource('providers', ProviderController::class);
+
+Route::resource('incomes', IncomeController::class);
+
+Route::resource('expenses', ExpenseController::class);
